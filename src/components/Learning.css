@@ -1,0 +1,153 @@
+/* Una tabla por fecha: mes, qué fue y cómo me fue, de qué se trató y la foto.
+   La primera fila es la destacada y se arma distinto, con la foto grande. */
+.events {
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1fr) 17rem;
+  gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.event-date {
+  padding-top: 0.5rem;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.event-head {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.event-name {
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+}
+
+.event-role {
+  font-weight: 700;
+}
+
+.event-body {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  padding-top: 0.35rem;
+  color: var(--ink-2);
+}
+
+.event-body .link-out {
+  color: var(--ink);
+}
+
+/* clip y no hidden, por si adentro hay algo atado al scroll. */
+.event-photo {
+  overflow: clip;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+.event-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.event--main {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  row-gap: 0.75rem;
+  padding-top: 0;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-top: 0;
+}
+
+.event--main .event-photo {
+  grid-row: 1 / -1;
+  grid-column: 1;
+}
+
+.event--main .event-date,
+.event--main .event-head,
+.event--main .event-body {
+  grid-column: 2;
+}
+
+.event--main .event-date {
+  grid-row: 2;
+}
+.event--main .event-head {
+  grid-row: 3;
+}
+.event--main .event-body {
+  grid-row: 4;
+  color: var(--ink);
+}
+
+.event--main .event-name {
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+}
+
+@media (max-width: 1080px) {
+  .event {
+    grid-template-columns: 7.5rem minmax(0, 1fr) 14rem;
+  }
+
+  .event-head,
+  .event-body {
+    grid-column: 2;
+  }
+
+  .event-photo {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+
+  .event:not(:has(.event-photo)) .event-head,
+  .event:not(:has(.event-photo)) .event-body {
+    grid-column: 2 / -1;
+  }
+
+  /* La destacada sigue en dos columnas, con la foto grande. */
+  .event--main {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .event,
+  .event--main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 0.75rem;
+  }
+
+  .event > *,
+  .event--main > * {
+    grid-row: auto !important;
+    grid-column: 1 !important;
+  }
+
+  .event-date {
+    padding-top: 0;
+  }
+
+  .event-photo {
+    order: 1;
+    margin-top: 0.5rem;
+  }
+
+  .event--main .event-photo {
+    order: -1;
+    margin: 0 0 0.75rem;
+  }
+}

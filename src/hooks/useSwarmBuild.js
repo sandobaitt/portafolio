@@ -4,7 +4,7 @@ import '../swarm.css';
 
 // La página se construye sola: un enjambre de cursores la arma a la vista, a
 // medida que se scrollea. Dibujan cajas con la cruz, tipean el texto, sacan
-// guías de las reglas y duplican lo que se repite.
+// guías de las reglas, duplican lo que se repite y apilan los pisos del stack.
 //
 // Es un homenaje a Swarm de Joel Califa (califa.github.io/swarm-site) y a Swarm
 // Rebuild de Dhvanil Patel. La idea y la coreografía son de ellos; este código
@@ -31,19 +31,27 @@ const REST = 120; // un cursor sin tarea desaparece después de este tiempo, en 
 
 // Lo que se construye y cómo. No está el tiro al aro: ya se arma a su manera.
 const TARGETS = [
-  ['text', '.hero-name, .hero-lead, .hero-place, .section-title, .section-sub, .stack-title, .contact-title, .contact-text'],
-  ['text', '.site-name, .site-place, .site-summary, .site-detail, .machine-p, .about-lead, .about-p:not(:has(a))'],
-  ['text', '.repulsor-text > p:not(:has(a)), .repulsor-play-title, .repulsor-play-note, .rb-message, .code-caption'],
-  ['box', '.strata, .stratum, .hero-actions > *, .site-desktop, .site-phone, .repulsor-text .link-out, .repulsor-code .code'],
-  ['box', '.rb-player, .rb-board, .rb-controls .btn, .om-head, .om, .om-note, .om-controls, .om-listing, .machine-outro .link-out'],
-  ['box', '.about-photo, .about-p:has(a), .about-facts > div, .stack-layers, .stack-layer, .stack-name, .github-calendar'],
+  ['text', '.hero-line, .hero-lead, .hero-place, .section-title, .section-sub, .contact-title, .contact-text'],
+  ['text', '.area-name, .area-text, .site-name, .site-place, .site-summary, .site-detail'],
+  ['text', '.event-date, .event-name, .event-role, .event-text, .about-lead, .about-p:not(:has(a))'],
+  ['box', '.hero-actions > *, .site-desktop, .site-phone, .event-photo, .event-body .link-out'],
+  ['box', '.about-photo, .about-p:has(a), .about-facts > div, .github-calendar'],
   ['box', '.github-repos .link-out, .contact-address, .contact-copy, .colophon > *'],
-  ['line', '.about-facts, .repo-list, .colophon'],
+  ['line', '.area-uses, .event:not(.event--main), .about-facts, .repo-list, .colophon'],
   // Lo repetido: el primero se dibuja y los demás se duplican de él.
-  ['dup', '.tags li, .site-links > a, .stack-items li, .repo:not(.repo--skeleton), .contact-links li'],
+  ['dup', '.area-tools li, .area-uses li, .tags li, .site-links > a, .repo:not(.repo--skeleton), .contact-links li'],
+  // Los pisos de la pila: cada uno se apoya sobre el de abajo.
+  ['carry', '.floor'],
 ];
 
-const COLORS = ['#3b5bff', '#12a5a0', '#8b45e8', '#e0357b', '#d9a400', '#1f9d55', '#d8341f'];
+// Relleno y contorno de los cursores: los dos tonos del sitio, siempre con el
+// opuesto alrededor para que se vean sobre cualquier suelo.
+const TONES = [
+  ['#272727', '#e2d8c6'],
+  ['#e2d8c6', '#272727'],
+  ['#5e574b', '#f2ece1'],
+  ['#a89f8e', '#272727'],
+];
 
 const isLite = () => window.innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -53,8 +61,17 @@ const easeOut = (k) => 1 - (1 - k) ** 3;
 
 const CURSOR_HTML = `
   <svg class="sw-shape sw-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 2.2 16 7.6l-6 1.9-2.2 6z"/></svg>
-  <svg class="sw-shape sw-cross" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16"/></svg>
-  <svg class="sw-shape sw-ibeam" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 2h6M6 16h6M9 2v14"/></svg>`;
+  <svg class="sw-shape sw-cross" viewBox="0 0 18 18" aria-hidden="true"><path class="sw-halo" d="M9 1v16M1 9h16"/><path d="M9 1v16M1 9h16"/></svg>
+  <svg class="sw-shape sw-ibeam" viewBox="0 0 18 18" aria-hidden="true"><path class="sw-halo" d="M6 2h6M6 16h6M9 2v14"/><path d="M6 2h6M6 16h6M9 2v14"/></svg>`;
+
+// La marca del principio: un piso de la pila. De ahí los cursores sacan los demás.
+const MARK_HTML = `
+  <svg viewBox="-174 -102 348 258" aria-hidden="true">
+    <path class="sw-mark-top" d="M0-98.2 170 0 0 98.2-170 0Z"/>
+    <path class="sw-mark-left" d="M-170 0 0 98.2v54L-170 54Z"/>
+    <path class="sw-mark-right" d="M0 98.2 170 0v54L0 152.2Z"/>
+    <path class="sw-mark-line" d="M0-98.2 170 0v54L0 152.2-170 54V0ZM-170 0 0 98.2 170 0M0 98.2v54"/>
+  </svg>`;
 
 function div(className, parent) {
   const node = document.createElement('div');
@@ -63,14 +80,12 @@ function div(className, parent) {
   return node;
 }
 
-// Colores de la capa donde está el elemento: amarillo y cian sobre el azul.
+// Colores del suelo donde está el elemento: carbón sobre arena y al revés.
 function paint(node, el) {
   const cs = getComputedStyle(el);
-  node.style.setProperty('--sw-accent', cs.getPropertyValue('--accent'));
-  node.style.setProperty('--sw-on-accent', cs.getPropertyValue('--on-accent'));
-  const onMachine = el.closest('.ground-machine');
-  node.style.setProperty('--sw-guide', cs.getPropertyValue(onMachine ? '--machine-cyan' : '--p2'));
-  node.style.setProperty('--sw-on-guide', cs.getPropertyValue(onMachine ? '--machine' : '--paper'));
+  node.style.setProperty('--sw-accent', cs.getPropertyValue('--inv'));
+  node.style.setProperty('--sw-on-accent', cs.getPropertyValue('--on-inv'));
+  node.style.setProperty('--sw-guide', cs.getPropertyValue('--guide'));
 }
 
 // La caja de selección: borde, cuatro tiradores y la medida abajo.
@@ -139,7 +154,7 @@ export function useSwarmBuild() {
     layer.setAttribute('aria-hidden', 'true');
     div('sw-ruler sw-ruler-top', layer);
     div('sw-ruler sw-ruler-left', layer);
-    div('sw-mark', layer).innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6"/><path d="M16 24V9M9.5 15.5 16 9l6.5 6.5"/></svg>';
+    div('sw-mark', layer).innerHTML = MARK_HTML;
 
     const skip = document.createElement('button');
     skip.type = 'button';
@@ -150,7 +165,9 @@ export function useSwarmBuild() {
     const cursors = Array.from({ length: agents }, (_, i) => {
       const node = div('sw-cursor', layer);
       node.innerHTML = CURSOR_HTML;
-      node.style.setProperty('--c', COLORS[i % COLORS.length]);
+      const [fill, line] = TONES[i % TONES.length];
+      node.style.setProperty('--c', fill);
+      node.style.setProperty('--o', line);
       const side = i % 4;
       const x = side === 0 ? -30 : side === 1 ? window.innerWidth + 30 : random(0, window.innerWidth);
       const y = side === 2 ? -30 : side === 3 ? window.innerHeight + 30 : random(0, window.innerHeight);
@@ -242,15 +259,17 @@ export function useSwarmBuild() {
       const { el } = task;
       const list = letters(el);
       const range = document.createRange();
+      const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 0;
       const frame = makeFrame(layer, el);
       const caret = div('sw-caret', layer);
       caret.hidden = true;
       paint(caret, el);
-      // La caja es la del texto, no la del bloque: se ve del ancho de lo escrito.
+      // A lo ancho, la caja es la de lo escrito; a lo alto, la del bloque.
       const bounds = () => {
         range.selectNodeContents(el);
         const r = range.getBoundingClientRect();
-        return { x: r.left, y: r.top, w: r.width, h: r.height };
+        const block = rectOf(el);
+        return { x: r.left, y: block.top, w: r.width, h: block.height };
       };
       try {
         if (!list.length) return;
@@ -278,16 +297,20 @@ export function useSwarmBuild() {
           const r = range.getBoundingClientRect();
           if (!r.width && !r.height) continue; // letra oculta en este tamaño
           const now = rectOf(el);
+          // El rectángulo de una letra es más alto que su renglón cuando la
+          // interlínea es apretada (los títulos): se recorta al renglón para no
+          // comerse el pie del de arriba.
+          const spare = lineHeight ? Math.max(0, (r.height - lineHeight) / 2) : 0;
           const x = r.right - now.left;
-          const top = r.top - now.top;
+          const top = r.top + spare - now.top;
           const bottom = r.bottom - now.top;
           const w = now.width + pad;
           // Todo lo de arriba, y la línea actual hasta el cursor de texto.
           el.style.clipPath = `polygon(${-pad}px ${-pad}px, ${w}px ${-pad}px, ${w}px ${top}px, ${x}px ${top}px, ${x}px ${bottom}px, ${-pad}px ${bottom}px)`;
-          caret.style.transform = `translate(${r.right}px, ${r.top}px)`;
-          caret.style.height = `${r.height}px`;
+          caret.style.transform = `translate(${r.right}px, ${r.top + spare}px)`;
+          caret.style.height = `${r.height - spare * 2}px`;
           c.x = r.right + 5;
-          c.y = r.bottom - 2;
+          c.y = r.bottom - spare - 2;
         }
         caret.hidden = true;
         el.style.clipPath = '';
@@ -355,7 +378,7 @@ export function useSwarmBuild() {
         ghost.removeAttribute('id');
         ghost.classList.add('sw-ghost');
         const cs = getComputedStyle(master);
-        for (const prop of ['display', 'alignItems', 'gap', 'padding', 'border', 'borderRadius', 'background', 'color', 'font', 'fontStretch', 'letterSpacing', 'gridTemplateColumns', 'boxSizing']) {
+        for (const prop of ['display', 'alignItems', 'gap', 'padding', 'border', 'borderLeft', 'borderBottom', 'borderRadius', 'background', 'color', 'font', 'letterSpacing', 'gridTemplateColumns', 'boxSizing']) {
           ghost.style[prop] = cs[prop];
         }
         ghost.style.width = `${from0.width}px`;
@@ -393,6 +416,58 @@ export function useSwarmBuild() {
         frame.node.remove();
         ghost?.remove();
         measure.remove();
+        reveal(el);
+      }
+    }
+
+    // Trae un piso de la pila: sale chico de donde está el cursor (al principio,
+    // de la marca), crece en el camino y se apoya sobre el de abajo.
+    function* carryTask(c, task) {
+      const { el } = task;
+      const size = rectOf(el);
+      const piece = el.cloneNode(true);
+      piece.classList.add('sw-piece');
+      piece.style.visibility = '';
+      piece.style.width = `${size.width}px`;
+      piece.style.height = `${size.height}px`;
+      layer.append(piece);
+      // Se agarra del centro de la cara de arriba.
+      const gx = size.width / 2;
+      const gy = size.height * 0.4;
+      const put = (scale) => {
+        piece.style.transform = `translate(${c.x - gx * scale}px, ${c.y - gy * scale}px) scale(${scale})`;
+      };
+      try {
+        setShape(c, 'arrow');
+        c.node.dataset.down = '';
+        put(0.12);
+        const LIFT = 26; // llega un poco más arriba y baja derecho
+        const goal = () => {
+          const r = rectOf(el);
+          return [r.left + gx, r.top + gy - LIFT];
+        };
+        const [x0, y0] = goal();
+        const ms = clamp(Math.hypot(x0 - c.x, y0 - c.y) * 0.95, 380, 620);
+        const walk = moveTo(c, goal, ms);
+        walk.next();
+        for (let t = 0; t < ms; ) {
+          const dt = yield;
+          t += dt;
+          walk.next(dt);
+          const k = clamp(t / ms, 0, 1);
+          put(0.12 + 0.88 * easeOut(k));
+          if (k > 0.3) task.lead = true; // el de arriba ya puede salir
+        }
+        for (let t = 0; t < 120; ) {
+          t += yield;
+          const r = rectOf(el);
+          c.x = r.left + gx;
+          c.y = r.top + gy - LIFT * (1 - clamp(t / 120, 0, 1) ** 2);
+          put(1);
+        }
+      } finally {
+        piece.remove();
+        delete c.node.dataset.down;
         reveal(el);
       }
     }
@@ -438,7 +513,7 @@ export function useSwarmBuild() {
       }
     }
 
-    const RUNNERS = { box: boxTask, text: textTask, line: lineTask, dup: dupTask };
+    const RUNNERS = { box: boxTask, text: textTask, line: lineTask, dup: dupTask, carry: carryTask };
 
     // ------------------------------------------------------- Registro de tareas
     const known = new WeakSet();
@@ -500,6 +575,7 @@ export function useSwarmBuild() {
         while (up && up !== main && !targets.has(up)) up = up.parentElement;
         t.parent = up && up !== main ? targets.get(up) : null;
         if (t.master) t.masterTask = targets.get(t.master);
+        if (t.kind === 'carry') t.below = targets.get(t.el.nextElementSibling);
         const r = t.el.getBoundingClientRect();
         // Lo que ya está en pantalla se oculta antes de la primera pintada.
         if (r.bottom <= 0) finishTarget(t);
@@ -587,7 +663,10 @@ export function useSwarmBuild() {
         }
         if (r.top < vh * LINE || atEnd || (t.peek && now - t.peek > PEEK)) {
           backlog++;
-          const blocked = (t.parent && t.parent.status !== 'done') || (t.masterTask && t.masterTask.status !== 'done');
+          const blocked =
+            (t.parent && t.parent.status !== 'done') ||
+            (t.masterTask && t.masterTask.status !== 'done') ||
+            (t.below && t.below.status !== 'done' && !t.below.lead);
           if (!blocked) runnable.push({ t, r });
         }
       }
@@ -602,7 +681,7 @@ export function useSwarmBuild() {
           // Primero la guía de la sección, si esta es su primera tarea.
           if (t.section && !seenSections.has(t.section) && free.length > 1) {
             seenSections.add(t.section);
-            const anchor = t.section.querySelector('.section-title, .hero-name, .contact-title') || t.el;
+            const anchor = t.section.querySelector('.section-title, .hero-line, .contact-title') || t.el;
             const c = free.shift();
             c.task = { el: anchor, section: t.section, kind: 'guide' };
             c.gen = guideTask(c, c.task);

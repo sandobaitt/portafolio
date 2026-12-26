@@ -1,47 +1,51 @@
-.about-grid {
+.about {
   display: grid;
-  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
   gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: start;
+  align-items: center;
 }
 
 .about-photo {
+  overflow: clip;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+.about-photo img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 55% 28%;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  box-shadow: var(--shadow-lift);
 }
 
 .about-body {
   display: grid;
   gap: 1.25rem;
-  max-width: 46rem;
 }
 
 .about-body .section-title {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .about-lead {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  line-height: 1.45;
+  max-width: 40ch;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.35;
   letter-spacing: -0.01em;
-  max-width: 34ch;
+  text-wrap: balance;
 }
 
 .about-p {
-  color: var(--ink-2);
-  font-size: 1.125rem;
   max-width: 58ch;
+  font-size: 1.125rem;
 }
 
 .about-p a {
-  color: var(--ink);
-  text-decoration-color: var(--rule-strong);
+  font-weight: 700;
+  text-decoration-color: var(--clara);
   transition: text-decoration-color 0.2s ease;
 }
 
@@ -53,125 +57,33 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem 2.5rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+  border-top: 2px solid var(--line);
 }
 
 .about-facts dt {
   margin-bottom: 0.3rem;
-  color: var(--ink-3);
-  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .about-facts dd {
   margin: 0;
-  font-size: 0.9375rem;
+  color: var(--ink-2);
 }
 
-/* ------------------------------------------------------------------
-   Herramientas: las mismas tres capas del corte de la portada.
-------------------------------------------------------------------- */
-.stack {
-  margin-top: clamp(4rem, 9vw, 6.5rem);
-}
-
-.stack-title {
-  margin-bottom: 1.25rem;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-stretch: 112%;
-}
-
-.stack-layers {
-  border: 1px solid var(--rule-strong);
-  border-radius: 8px;
-  /* clip y no hidden: hidden la vuelve contenedor de scroll y las franjas
-     medirían su animación contra ella en vez de contra la página. */
-  overflow: clip;
-  box-shadow: var(--shadow-lift);
-}
-
-.stack-layer {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.35rem 1.5rem;
-}
-
-.stack-layer + .stack-layer {
-  border-top: 1px solid var(--rule-strong);
-}
-
-.stack-layer--web {
-  background: var(--paper-raised);
-}
-
-.stack-layer--lenguajes {
-  background: var(--steel);
-}
-
-.stack-layer--sistemas {
-  --chip-border: var(--machine-rule);
-  --chip-bg: transparent;
-  --chip-hover: var(--machine-yellow);
-  background: var(--machine);
-  color: var(--machine-ink);
-  border-top-color: var(--machine-deep);
-}
-
-.stack-name {
-  font-size: 1.25rem;
-  font-weight: 750;
-  font-stretch: 115%;
-  letter-spacing: -0.01em;
-}
-
-.stack-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.stack-items li {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--chip-border, var(--rule-strong));
-  border-radius: 6px;
-  background: var(--chip-bg, var(--paper));
-  font-size: 0.9375rem;
-  font-weight: 550;
-  line-height: 1.2;
-  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
-}
-
-.stack-layer--lenguajes .stack-items li {
-  background: var(--steel-raised);
-}
-
-.stack-items li:hover {
-  border-color: var(--chip-hover, var(--ink));
-  transform: translateY(-1px);
-}
-
-@media (max-width: 760px) {
-  .about-grid {
+@media (max-width: 860px) {
+  .about {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .about-photo {
-    max-width: 17rem;
+    max-width: 22rem;
   }
+}
 
+@media (max-width: 560px) {
   .about-facts {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-
-  .stack-layer {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
-    padding: 1.2rem 1.1rem;
   }
 }

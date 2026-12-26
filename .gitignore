@@ -28,3 +28,6 @@ dist-ssr
 .env.*
 !.env.example
 .vercel
+
+# Exportaciones de LinkedIn: traen teléfono y mails, no se suben
+*LinkedInDataExport*

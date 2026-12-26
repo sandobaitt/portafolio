@@ -1,37 +1,27 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const media = () => window.matchMedia('(prefers-color-scheme: dark)');
+const root = document.documentElement;
+const readTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
 
-function readTheme() {
-  const explicit = document.documentElement.dataset.theme;
-  if (explicit === 'light' || explicit === 'dark') return explicit;
-  return media().matches ? 'dark' : 'light';
-}
-
-// El tema sigue al sistema hasta que el visitante elige uno; esa elección
+// El sitio es claro para todos; el oscuro se elige con el botón. Esa elección
 // se guarda y el script de index.html la aplica antes del primer render.
 export function useTheme() {
   const [theme, setTheme] = useState(readTheme);
 
-  // Varios componentes usan este hook: todos siguen el atributo data-theme
-  // y la preferencia del sistema, así un cambio en uno llega a los demás.
+  // Varios componentes usan este hook: todos siguen el atributo data-theme, así
+  // un cambio en uno llega a los demás.
   useEffect(() => {
-    const mq = media();
-    const sync = () => setTheme(readTheme());
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    mq.addEventListener('change', sync);
-    return () => {
-      observer.disconnect();
-      mq.removeEventListener('change', sync);
-    };
+    const observer = new MutationObserver(() => setTheme(readTheme()));
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
   }, []);
 
   const toggle = useCallback(() => {
     const next = readTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
+    root.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#272727' : '#e2d8c6');
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem('tema', next);
     } catch {
       // Sin almacenamiento el tema dura lo que dura la pestaña.
     }

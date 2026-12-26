@@ -36,15 +36,14 @@
 .site-phone {
   display: block;
   overflow: hidden;
-  background: var(--paper-raised);
-  box-shadow: var(--shadow-lift);
+  border: 2px solid var(--line);
+  background: var(--raised);
   transition: transform 0.5s var(--ease-out);
 }
 
 .site-desktop {
   aspect-ratio: 16 / 10;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-radius: 16px;
 }
 
 .site-phone {
@@ -53,8 +52,7 @@
   bottom: 0;
   width: 24%;
   aspect-ratio: 390 / 844;
-  border: 1px solid var(--rule-strong);
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
 .site-desktop img,
@@ -144,13 +142,12 @@
 }
 
 .site-name {
-  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
-  font-stretch: 110%;
+  font-size: clamp(2.25rem, 3.9vw, 3.375rem);
 }
 
 .site-place {
-  margin-top: -0.5rem;
-  color: var(--ink-3);
+  margin-top: -0.35rem;
+  color: var(--ink-2);
   font-size: 0.9375rem;
 }
 

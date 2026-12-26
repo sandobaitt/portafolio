@@ -1,11 +1,11 @@
 import TopBar from './components/TopBar';
-import Hero from './components/Hero';
+import Intro from './components/Intro';
 import Sites from './components/Sites';
-import Repulsor from './components/Repulsor';
-import Machine from './components/Machine';
+import Learning from './components/Learning';
 import About from './components/About';
 import GithubActivity from './components/GithubActivity';
 import Contact from './components/Contact';
+import Duotone from './components/Duotone';
 import { sections } from './content';
 import { useScrollSections } from './hooks/useScrollSections';
 import { useScrubFallback } from './hooks/useScrubFallback';
@@ -23,12 +23,12 @@ function App() {
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
+      <Duotone />
       <TopBar active={active} ground={ground} />
       <main id="contenido">
-        <Hero />
+        <Intro />
         <Sites />
-        <Repulsor />
-        <Machine />
+        <Learning />
         <About />
         <GithubActivity />
         <Contact />

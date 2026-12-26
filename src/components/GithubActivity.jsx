@@ -44,16 +44,33 @@ function useRecentRepos() {
   return state;
 }
 
+// En celular entra bien medio año; el año entero obligaba a desplazarse adentro
+// del calendario.
+const NARROW = '(max-width: 860px)';
+const HALF_YEAR = 26 * 7;
+
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW);
+    const sync = () => setNarrow(mq.matches);
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+  return narrow;
+}
+
 const GithubActivity = () => {
   const [theme] = useTheme();
+  const narrow = useNarrow();
   const { status, repos } = useRecentRepos();
 
   return (
-    <section id="github" className="section ground-paper github" data-ground="paper" aria-labelledby="github-title">
+    <section id="github" className="section ground-arena github" data-ground="arena" aria-labelledby="github-title">
       <div className="wrap">
         <header className="section-head">
           <h2 id="github-title" className="section-title">
-            En GitHub
+            {github.title}
           </h2>
           <p className="section-sub">{github.intro}</p>
         </header>
@@ -65,15 +82,16 @@ const GithubActivity = () => {
             blockSize={12}
             blockMargin={3}
             blockRadius={2}
-            fontSize={13}
+            fontSize={narrow ? 11 : 10}
+            transformData={(days) => (narrow ? days.slice(-HALF_YEAR) : days)}
             theme={{
-              light: ['#e2e5eb', '#b9bff0', '#7d87e3', '#3f4bd0', '#1c28b8'],
-              dark: ['#1d2027', '#28307a', '#3643b4', '#6570ee', '#9aa2ff'],
+              light: ['#d3c8b2', '#a89f8e', '#7d7566', '#4a463f', '#272727'],
+              dark: ['#34332f', '#5e574b', '#8a8273', '#b3a78f', '#e2d8c6'],
             }}
             labels={{
               months: MONTHS,
               weekdays: WEEKDAYS,
-              totalCount: '{{count}} contribuciones en el último año',
+              totalCount: `{{count}} contribuciones en ${narrow ? 'los últimos seis meses' : 'el último año'}`,
               legend: { less: 'Menos', more: 'Más' },
             }}
             errorMessage="No se pudo cargar el calendario de contribuciones."

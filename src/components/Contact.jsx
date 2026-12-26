@@ -26,50 +26,52 @@ const Contact = () => {
   return (
     <section
       id="contacto"
-      className="contact ground-machine layer"
-      data-ground="machine"
+      className="contact ground-carbon layer"
+      data-ground="carbon"
       aria-labelledby="contacto-title"
-      style={{ '--layer-prev': 'var(--paper)', '--layer-bg': 'var(--machine)' }}
+      style={{ '--layer-prev': 'var(--ground-arena)' }}
     >
       <span className="layer-fill" aria-hidden="true" data-scrub="" />
       <div className="wrap">
-        <HoopShot />
-        <h2 id="contacto-title" className="contact-title" data-scrub="">
-          {contact.heading}
-        </h2>
-        <p className="contact-text">{contact.text}</p>
+        <div className="contact-grid">
+          <h2 id="contacto-title" className="contact-title" data-scrub="">
+            <span>{contact.heading}</span>
+          </h2>
+          <HoopShot />
+          <p className="contact-text">{contact.text}</p>
 
-        <div className="contact-mail">
-          <a className="contact-address" href={`mailto:${person.email}`}>
-            {person.email.split('@')[0]}@<wbr />
-            {person.email.split('@')[1]}
-          </a>
-          <button type="button" className="btn btn-quiet contact-copy" onClick={copy}>
-            {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-            {copied ? 'Copiado' : 'Copiar'}
-          </button>
-          <span className="visually-hidden" role="status">
-            {copied ? 'Dirección copiada' : ''}
-          </span>
+          <div className="contact-mail">
+            <a className="contact-address" href={`mailto:${person.email}`}>
+              {person.email.split('@')[0]}@<wbr />
+              {person.email.split('@')[1]}
+            </a>
+            <button type="button" className="btn contact-copy" onClick={copy}>
+              {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+              {copied ? 'Copiado' : 'Copiar'}
+            </button>
+            <span className="visually-hidden" role="status">
+              {copied ? 'Dirección copiada' : ''}
+            </span>
+          </div>
+
+          <ul className="contact-links">
+            <li>
+              <ExternalLink href={person.linkedin} brand="linkedin">
+                LinkedIn
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={person.github} brand="github">
+                GitHub
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={person.instagram} brand="instagram">
+                Instagram
+              </ExternalLink>
+            </li>
+          </ul>
         </div>
-
-        <ul className="contact-links">
-          <li>
-            <ExternalLink href={person.linkedin} brand="linkedin">
-              LinkedIn
-            </ExternalLink>
-          </li>
-          <li>
-            <ExternalLink href={person.github} brand="github">
-              GitHub
-            </ExternalLink>
-          </li>
-          <li>
-            <ExternalLink href={person.instagram} brand="instagram">
-              Instagram
-            </ExternalLink>
-          </li>
-        </ul>
 
         <footer className="colophon">
           <p>

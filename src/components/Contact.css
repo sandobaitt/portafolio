@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  padding-top: clamp(5rem, 12vw, 10rem);
+  padding-top: clamp(4rem, 9vw, 7.5rem);
   padding-bottom: 2rem;
 }
 
@@ -15,63 +15,87 @@
   flex-direction: column;
 }
 
-.contact-title {
-  --scrub: entry 25% cover 55%;
-  font-size: clamp(3.5rem, 11vw, 6rem);
-  font-stretch: 125%;
-  font-weight: 850;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'text hoop'
+    'title title'
+    'mail links';
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(4rem, 9vw, 7rem);
 }
 
-/* "Escribime" se abre a lo ancho con el eje wdth de Archivo mientras la
-   sección entra: de 62% (condensada) a 125% (expandida). */
+/* "ESCRIBIME" mide 3.88 em en Anton: así llena el ancho en cualquier pantalla.
+   El tope en svh deja lugar para el mail en pantallas bajas. */
+.contact-title {
+  --scrub: entry 0% cover 34%;
+  grid-area: title;
+  container-type: inline-size;
+  line-height: 1;
+}
+
+.contact-title span {
+  display: block;
+  width: fit-content;
+  margin-left: -0.031em;
+  font-size: min(100cqi / 3.88, 46svh);
+  line-height: 1.08;
+  white-space: nowrap;
+  transform-origin: 50% 0;
+}
+
+/* El título se estira hacia abajo, desde la línea de la cancha, mientras entra.
+   Termina justo cuando la sección llega arriba. */
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
     .contact-title {
-      animation: title-open linear both;
-      animation-timeline: view();
+      view-timeline: --title block;
+    }
+
+    .contact-title span {
+      animation: title-rise linear both;
+      animation-timeline: --title;
       animation-range: var(--scrub);
     }
   }
 }
 
-@keyframes title-open {
+@keyframes title-rise {
   from {
-    font-stretch: 62%;
-    letter-spacing: 0.01em;
+    transform: scaleY(0.12);
   }
 }
 
 .contact-text {
-  max-width: 38rem;
-  margin-top: 1.5rem;
-  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
-  color: var(--ink-2);
+  grid-area: text;
+  max-width: 34rem;
+  padding-bottom: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
 }
 
 .contact-mail {
+  grid-area: mail;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .contact-address {
-  font-size: clamp(1rem, 4.4vw, 2.25rem);
+  font-size: clamp(1rem, 4.5vw, 1.5rem);
   font-weight: 700;
-  font-stretch: 108%;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   overflow-wrap: break-word;
-  text-decoration-color: var(--machine-yellow);
+  text-decoration-color: var(--clara);
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-  transition: color 0.2s ease;
+  transition: text-decoration-color 0.2s ease;
 }
 
 .contact-address:hover {
-  color: var(--machine-yellow);
+  text-decoration-color: currentColor;
 }
 
 .contact-copy {
@@ -81,12 +105,12 @@
 }
 
 .contact-links {
+  grid-area: links;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.75rem 2rem;
-  margin-top: 2rem;
-  margin-bottom: clamp(5rem, 10vw, 8rem);
-  padding: 0;
+  padding: 0 0 0.35rem;
   list-style: none;
   font-size: 1.125rem;
 }
@@ -98,16 +122,43 @@
   gap: 0.5rem 2rem;
   margin-top: auto;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--machine-rule);
-  color: var(--machine-ink-2);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
   font-size: 0.875rem;
 }
 
 .colophon a {
-  text-decoration-color: var(--machine-rule);
+  text-decoration-color: var(--rule);
 }
 
 .colophon a:hover {
-  color: var(--machine-ink);
+  color: var(--ink);
   text-decoration-color: currentColor;
+}
+
+/* El mail y las redes ya no entran en el mismo renglón. */
+@media (max-width: 1180px) {
+  .contact-grid {
+    grid-template-areas:
+      'text hoop'
+      'title title'
+      'mail mail'
+      'links links';
+  }
+
+  .contact-links {
+    justify-content: flex-start;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'hoop' 'title' 'text' 'mail' 'links';
+  }
+
+  .contact-text {
+    padding: 1.25rem 0 0;
+  }
 }

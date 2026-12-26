@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 // con el color de su capa, y el avance. Escribe el estilo directo, sin volver
 // a renderizar.
 export function useScrollSections(ids, barHeight = 56) {
-  const [state, setState] = useState({ active: null, ground: 'paper' });
+  const [state, setState] = useState({ active: null, ground: 'arena' });
 
   useEffect(() => {
     let frame = 0;
@@ -45,11 +45,11 @@ export function useScrollSections(ids, barHeight = 56) {
       }
       const probe = window.innerHeight * 0.4;
       let active = null;
-      let ground = 'paper';
+      let ground = 'arena';
 
       for (const el of document.querySelectorAll('[data-ground]')) {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= barHeight && rect.bottom > barHeight) ground = el.dataset.ground;
+        if (rect.top <= barHeight + 2 && rect.bottom > barHeight + 2) ground = el.dataset.ground;
         if (ids.includes(el.id) && rect.top <= probe && rect.bottom > probe) active = el.id;
       }
 

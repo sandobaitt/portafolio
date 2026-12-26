@@ -4,11 +4,11 @@ import './Sites.css';
 
 const Sites = () => {
   return (
-    <section id="sitios" className="section ground-paper" data-ground="paper" aria-labelledby="sitios-title">
+    <section id="sitios" className="section ground-papel" data-ground="papel" aria-labelledby="sitios-title">
       <div className="wrap">
         <header className="section-head">
           <h2 id="sitios-title" className="section-title">
-            Sitios publicados
+            {sites.title}
           </h2>
           <p className="section-sub">{sites.intro}</p>
         </header>

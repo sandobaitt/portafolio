@@ -1,5 +1,6 @@
-// Todo el texto del sitio vive acá. Los datos de cada proyecto salen de su
-// README en GitHub; si algo cambia en un repo, se actualiza en este archivo.
+// Todo el texto del sitio vive acá. Los datos salen de los README de cada repo
+// y de las publicaciones de Lautaro en LinkedIn; la fuente de cada uno está en
+// PRODUCT.md. Si algo cambia, se actualiza en este archivo.
 
 export const person = {
   name: 'Lautaro Sandoval',
@@ -14,26 +15,131 @@ export const person = {
 
 export const hero = {
   lead:
-    'Hago sitios web para instituciones de Resistencia y estudio Ingeniería en Sistemas de Información en la UTN. En la facultad programo desde objetos en Pharo hasta assembler 8086, y fuera de ella resuelvo CTFs de ciberseguridad.',
+    'Hago sitios web para instituciones de Resistencia y estudio Ingeniería en Sistemas de Información en la UTN. También armo proyectos con bases de datos y agentes de IA, y compito en CTFs de ciberseguridad.',
+  sites: 'Ver los sitios',
 };
 
-// Orden de las secciones = orden de las capas, de la web a la máquina.
+// Secciones del menú, en el orden de la página.
 export const sections = [
-  { id: 'sitios', label: 'Sitios', ground: 'paper' },
-  { id: 'repulsor', label: 'Repulsor', ground: 'steel' },
-  { id: 'assembler', label: 'Assembler', ground: 'machine' },
-  { id: 'sobre-mi', label: 'Sobre mí', ground: 'paper' },
-  { id: 'github', label: 'GitHub', ground: 'paper' },
-  { id: 'contacto', label: 'Contacto', ground: 'machine' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'sitios', label: 'Sitios' },
+  { id: 'aprendo', label: 'Aprendizaje' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'github', label: 'GitHub' },
+  { id: 'contacto', label: 'Contacto' },
 ];
 
-export const strata = [
-  { id: 'sitios', depth: 'web', title: 'Sitios publicados', detail: 'IKIGAI y CCR' },
-  { id: 'repulsor', depth: 'objetos', title: 'Repulsor', detail: 'Pharo' },
-  { id: 'assembler', depth: 'máquina', title: 'Assembler 8086', detail: 'emu8086' },
-];
+// El stack. Cada área es un piso de la pila de la portada, de arriba (web) hacia
+// abajo (lenguajes):
+// - label y note: lo que se lee en las dos caras del bloque. Cortos, que entren.
+// - uses: dónde se usó. Con url se muestra como enlace.
+export const stack = {
+  title: 'Mi stack',
+  intro: 'De la web para abajo: las herramientas que uso en cada área y en qué las usé.',
+  // El bloque punteado de arriba de todo, que lleva a "Siempre aprendo".
+  next: { label: 'Lo próximo', name: 'Lo próximo: siempre aprendo' },
+  areas: [
+    {
+      id: 'web',
+      label: 'Web',
+      note: 'React, Next.js',
+      name: 'Web',
+      text: 'Es lo que más hago. Sitios para instituciones de la ciudad y prototipos para la facultad.',
+      tools: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Sanity', 'Vite', 'Vercel'],
+      uses: [
+        {
+          name: 'IKIGAI',
+          text: 'Directorio de 14 profesionales con filtro y búsqueda, sin framework.',
+          url: 'https://ikigai-alpha-eight.vercel.app',
+        },
+        {
+          name: 'CCR',
+          text: 'Los voluntarios cargan retiros y novedades desde Sanity, sin tocar código.',
+          url: 'https://ccr-landing.vercel.app',
+        },
+        {
+          name: 'SquatGym',
+          text: 'Prototipo de gestión para una cadena de gimnasios. Cubre 24 casos de uso y lo hicimos en equipo para Diseño de Sistemas.',
+          url: 'https://tp-diseno.vercel.app',
+        },
+      ],
+    },
+    {
+      id: 'ia',
+      label: 'IA',
+      note: 'MCP, OAuth',
+      name: 'IA y automatización',
+      text: 'Conecto agentes con sistemas que ya existen y les doy solo los permisos que necesitan.',
+      tools: ['MCP', 'OAuth', 'TypeScript', 'Node.js', 'Power Automate'],
+      uses: [
+        {
+          name: 'moodle-mcp',
+          text: 'Conecta el campus de la facultad con Claude, ChatGPT u otro agente. Le preguntás qué tenés que entregar esta semana y te contesta. Solo puede leer.',
+          url: 'https://github.com/sandobaitt/moodle-mcp',
+        },
+        {
+          name: 'Accesos a OneDrive',
+          text: 'Un flujo de Power Automate que responde por mí los pedidos de acceso a mis apuntes y anota cada uno en un Excel.',
+        },
+      ],
+    },
+    {
+      id: 'datos',
+      label: 'Datos',
+      note: 'SQL, Redis, k6',
+      name: 'Datos y backend',
+      text: 'Bases relacionales y NoSQL, y pruebas de carga para saber qué conviene optimizar.',
+      tools: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Cassandra', 'Neo4j', 'Fastify', 'Docker', 'k6'],
+      uses: [
+        {
+          name: 'Redis + k6',
+          text: 'Una API de viajes bajo carga, hecha en grupo. Con la caché en Redis, las consultas a PostgreSQL bajaron de 155 a 1,7 por segundo.',
+          url: 'https://github.com/sandobaitt/expo-desarrollo',
+        },
+        {
+          name: 'Guía SGBD',
+          text: 'Mis prácticas resueltas de la materia de bases de datos, con los scripts para repetirlas.',
+          url: 'https://github.com/sandobaitt/Guia-SGBD-2026',
+        },
+      ],
+    },
+    {
+      id: 'seguridad',
+      label: 'Seguridad',
+      note: 'Kali, Ghidra',
+      name: 'Ciberseguridad',
+      text: 'Resuelvo CTFs en equipo: web, criptografía, forense, ingeniería inversa y binarios.',
+      tools: ['Kali Linux', 'Ghidra', 'Wireshark', 'ExifTool', 'Netcat', 'Python'],
+      uses: [
+        { name: 'AWS Learning Day', text: 'Tercer puesto nacional en el CTF, con el equipo Chaco.' },
+        { name: 'picoCTF 2026', text: 'Resolvimos 67 de los 70 desafíos con el equipo Big Brain.' },
+      ],
+    },
+    {
+      id: 'lenguajes',
+      label: 'Lenguajes',
+      note: 'Python, C++, Go',
+      name: 'Lenguajes y sistemas',
+      text: 'Lo que uso en las prácticas de la facultad, los scripts y las competencias.',
+      tools: ['Python', 'C', 'C++', 'Go', 'Haskell', 'Linux', 'Bash', 'Git'],
+      uses: [
+        {
+          name: 'verificar.py',
+          text: 'Un script en Python que revisa que mis diagramas UML coincidan entre sí.',
+          url: 'https://github.com/sandobaitt/dsi-2026',
+        },
+        {
+          name: 'Ejercicios en Go',
+          text: 'Guía y parciales resueltos de complejidad: recursividad y divide y vencerás.',
+          url: 'https://github.com/sandobaitt/Ejercicios-Complejidad',
+        },
+      ],
+    },
+  ],
+};
 
 export const sites = {
+  title: 'Sitios publicados',
   intro: 'Dos sitios que están en línea, hechos para instituciones de la ciudad.',
   items: [
     {
@@ -41,9 +147,9 @@ export const sites = {
       name: 'Instituto de Clínicas IKIGAI',
       place: 'Av. Paraguay 636, Resistencia',
       summary:
-        'El instituto reúne medicina clínica, salud mental, nutrición y terapias del neurodesarrollo. El centro del sitio es el directorio de 14 profesionales en cinco áreas: se puede filtrar por área o buscar por nombre, y cada especialista tiene un botón de WhatsApp que abre el chat con el mensaje ya escrito.',
+        'El instituto reúne medicina clínica, salud mental, nutrición y terapias del neurodesarrollo. El sitio tiene un directorio de 14 profesionales en cinco áreas, con filtro por área y búsqueda por nombre. Cada especialista tiene un botón de WhatsApp que abre el chat con el mensaje ya escrito.',
       detail:
-        'Está hecho con HTML, CSS y JavaScript, sin framework en el cliente, y tiene datos estructurados de Schema.org para búsquedas locales.',
+        'Está hecho con HTML, CSS y JavaScript, sin framework en el cliente, y usa datos estructurados de Schema.org para búsquedas locales.',
       stack: ['HTML', 'CSS', 'JavaScript', 'Schema.org'],
       url: 'https://ikigai-alpha-eight.vercel.app',
       repo: 'https://github.com/sandobaitt/IKIGAI',
@@ -66,94 +172,110 @@ export const sites = {
   ],
 };
 
-export const repulsor = {
-  course: 'TPI de Paradigmas de Programación',
-  paragraphs: [
-    'Es un juego de tablero para dos. Cada casilla tiene una flecha: en tu turno avanzás una casilla hacia donde apunta, y la casilla que dejás gira 90° en sentido horario. Si la flecha te saca del tablero perdés una vida y te quedás donde estabas. Las casillas verdes suman una vida, y gana el último que sigue en pie.',
-    'Lo hicimos en un equipo de seis. La versión completa está en Pharo, con interfaz en Spec y un minijuego de adivinanza contra la máquina que decide quién elige el tamaño del tablero (8×8 o 10×10) y quién arranca. Antes hicimos un prototipo en Python para probar la rotación.',
+// Cursos, competencias y eventos, lo más nuevo primero. El que lleva
+// `featured` abre la sección con la foto grande. Para sumar uno, se agrega
+// arriba de la lista; `photo.focus` es el punto de la foto que no se recorta.
+export const learning = {
+  title: 'Siempre aprendo',
+  intro: 'Además de la cursada me anoto en cursos, competencias y eventos. Esto es lo que hice en 2026.',
+  items: [
+    {
+      id: 'conaiisi',
+      featured: true,
+      date: '2026-11',
+      month: 'Noviembre',
+      name: 'CTF del CoNaIISI',
+      role: 'Organizador',
+      text: 'Con mi equipo armamos la competencia de ciberseguridad del congreso nacional de ingeniería informática. Fueron 12 desafíos web en tres horas, con más de 30 equipos y 100 participantes. Era la primera vez que organizábamos algo así.',
+      photo: {
+        src: '/fotos/ctf-conaiisi.webp',
+        alt: 'Selfie con el aula llena de participantes del CTF del CoNaIISI',
+        width: 1280,
+        height: 960,
+        focus: '50% 62%',
+      },
+    },
+    {
+      id: 'aws',
+      date: '2026-11',
+      month: 'Noviembre',
+      name: 'CTF del AWS Learning Day',
+      role: 'Tercer puesto nacional',
+      text: 'Con el equipo Chaco, junto a Ivo Sodja y Alejo Rojas. Resolvimos los ocho retos.',
+    },
+    {
+      id: 'rally',
+      date: '2026-10',
+      month: 'Octubre',
+      name: 'Rally Latinoamericano de Innovación',
+      role: 'Segundo puesto en Impacto Social, sede UTN FRRe',
+      text: 'En 28 horas diseñamos Caminito. Celulares en desuso detectan baldosas levantadas, pozos y grietas, y con esos datos una app arma recorridos accesibles.',
+      link: { text: 'Ver el prototipo', url: 'https://caminito.vercel.app' },
+      photo: {
+        src: '/fotos/rally-innovacion.webp',
+        alt: 'El equipo Big Brain trabajando alrededor de una mesa durante el Rally de Innovación',
+        width: 1280,
+        height: 960,
+        focus: '50% 58%',
+      },
+    },
+    {
+      id: 'desarrollo-ia',
+      date: '2026-09',
+      month: 'Septiembre',
+      name: 'Desarrollo con IA: el nuevo programador',
+      role: 'Curso de BIG school',
+    },
+    {
+      id: 'tap',
+      date: '2026-08',
+      month: 'Agosto',
+      name: 'Torneo Argentino de Programación',
+      role: 'Instancia nacional del ICPC',
+      text: 'Cinco horas resolviendo ejercicios en C++, con Emiliano Aguirre Egea y Ernesto Pablo Sanabria Cayre.',
+      photo: {
+        src: '/fotos/torneo-programacion.webp',
+        alt: 'Los tres integrantes del equipo frente a la computadora en el Torneo Argentino de Programación',
+        width: 720,
+        height: 1280,
+        focus: '50% 34%',
+      },
+    },
+    {
+      id: 'hacking-etico',
+      date: '2026-04',
+      month: 'Abril',
+      name: 'Ciberseguridad y hacking ético',
+      role: 'Curso de BIG school',
+      text: 'Laboratorios con Kali Linux: auditoría web, XSS y análisis de ransomware.',
+    },
+    {
+      id: 'picoctf',
+      date: '2026-03',
+      month: 'Marzo',
+      name: 'picoCTF',
+      role: 'Puesto 356 entre unos 4.000 equipos',
+      text: 'Con el equipo Big Brain resolvimos 67 de los 70 desafíos y sumamos 13.100 de los 14.500 puntos.',
+    },
   ],
-  codeCaption: 'Celda>>rotar90, tal cual está en el repo',
-  code: `rotar90
-    "Cambia la dirección 90° en sentido horario."
-    direccion := direccion
-        caseOf: {
-            [ #arriba ]    -> [ #derecha ].
-            [ #derecha ]   -> [ #abajo ].
-            [ #abajo ]     -> [ #izquierda ].
-            [ #izquierda ] -> [ #arriba ] }
-        otherwise: [ direccion ].`,
-  demoNote:
-    'La regla principal, para dos jugadores en la misma pantalla. No incluye el minijuego del principio.',
-  repo: 'https://github.com/sandobaitt/TPI-Paradigmas-',
-};
-
-export const assembler = {
-  course: 'Arquitectura de Computadoras, UTN FRRE',
-  paragraphs: [
-    'Es el repositorio que armamos con Mariano Del Valle y Paula Kozak para rendir Arquitectura de Computadoras. Yo escribí el resumen de fundamentos y resolví 14 finales tomados entre 2022 y 2026. Mariano resolvió la guía de ejercicios y Paula, otra parte de los finales. Todo corre en emu8086.',
-  ],
-  exampleTitle: 'Final del 28/08/2025: mostrar 10100111b en octal',
-  code: `.data
-    num db 10100111b
-.code
-    ; Inicializo segmento de datos
-    mov dx, @data
-    mov ds, dx
-
-    ; Inicializo
-    mov cx, 3
-
-    extraigo:
-        xor ax, ax
-        mov al, num
-        and al, 111b
-
-        push ax     ; Guardo valor en la pila
-
-        shr num, 3  ; Desplazo a derecha y se rellena desde izquierda con 0s
-
-        dec cx
-        cmp cx, 0
-        jne Extraigo
-
-    print 'El numero binario a octal es: '
-    mov cx, 3
-
-    muestro:
-        pop ax
-        add al, 48d
-        mov dl, al
-
-        mov ah, 02h
-        int 21h
-
-        xor ax, ax
-        dec cx
-        cmp cx, 0
-        jne muestro
-
-    mov ah, 4ch
-    int 21h`,
-  source: 'https://github.com/sandobaitt/Assembler/blob/main/Finales/28-08-2025/sando.asm',
-  repo: 'https://github.com/sandobaitt/Assembler',
 };
 
 export const about = {
+  title: 'Sobre mí',
+  lead: 'Me gusta probar herramientas nuevas y entender qué pasa debajo de lo que uso.',
   paragraphs: [
-    'Me gusta entender qué pasa debajo de lo que uso, y por eso las materias de bajo nivel están entre las que más disfruto. También sigo de cerca lo que sale en inteligencia artificial.',
-    'Fuera de la cursada hago sitios web y practico programación competitiva. También juego al básquet.',
+    'Estudio en la UTN desde 2023. Fuera de la cursada hago sitios web, practico programación competitiva y sigo de cerca lo que sale en inteligencia artificial.',
   ],
   // Párrafo de ciberseguridad, en partes: los textos van tal cual y los
-  // objetos { text, url } se muestran como enlaces. Lo confirmó Lautaro; el
-  // repo CTF-Writeups de su GitHub es un fork sin commits suyos y no se usa.
+  // objetos { text, url } se muestran como enlaces que se descifran.
   security: [
-    'Me gusta la ciberseguridad. Resuelvo CTFs en ',
+    'También me gusta la ciberseguridad. Resuelvo CTFs en ',
     { text: 'Hack The Box', url: 'https://www.hackthebox.com' },
     ', ',
     { text: 'picoCTF', url: 'https://picoctf.org' },
     ' y el ',
     { text: 'HackLab de Software Seguro', url: 'https://www.softwareseguro.com.ar' },
-    ', y participo en eventos del tema.',
+    '. Y juego al básquet.',
   ],
   facts: [
     { term: 'Estudio', value: 'Ingeniería en Sistemas de Información, UTN Facultad Regional Resistencia' },
@@ -162,20 +284,11 @@ export const about = {
       value: 'Español nativo. Inglés técnico, entre B1 y B2: leo documentación y escribo commits e issues en inglés.',
     },
   ],
-  // Mismas tres capas que el corte de la portada.
-  tools: [
-    {
-      id: 'web',
-      name: 'Web',
-      items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Node.js', 'Sanity', 'Vite', 'Vercel'],
-    },
-    { id: 'lenguajes', name: 'Lenguajes', items: ['Python', 'C', 'C++', 'Go', 'Pharo (Smalltalk)', 'Haskell'] },
-    { id: 'sistemas', name: 'Sistemas', items: ['Assembler 8086', 'Linux', 'Bash', 'Git', 'MySQL'] },
-  ],
 };
 
 export const github = {
-  intro: 'Mis contribuciones del último año y los últimos repositorios en los que trabajé.',
+  title: 'En GitHub',
+  intro: 'Mis contribuciones y los últimos repositorios en los que trabajé.',
 };
 
 export const contact = {

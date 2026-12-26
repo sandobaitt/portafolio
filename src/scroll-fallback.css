@@ -13,17 +13,6 @@
 ===================================================================== */
 @supports not (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
-    /* Portada: el corte se separa en capas. */
-    .scrub-js .strata {
-      animation: strata-open 1s linear both paused;
-      animation-delay: calc(var(--p, 0) * -1s);
-    }
-
-    .scrub-js .stratum {
-      animation: stratum-split 1s linear both paused;
-      animation-delay: calc(var(--p, 0) * -1s);
-    }
-
     /* Sitios: el celular sube y los dos sitios se recorren por dentro. */
     .scrub-js .site-phone {
       animation: phone-rise 1s linear both paused;
@@ -42,8 +31,7 @@
 
     /* Placas de capa: la sección pinta el suelo anterior y .layer-fill el
        suyo, recortado mientras entra. */
-    .scrub-js .layer.ground-steel,
-    .scrub-js .layer.ground-machine {
+    .scrub-js .layer.ground-carbon {
       background: var(--layer-prev);
     }
 
@@ -58,12 +46,6 @@
       animation-delay: calc(var(--p, 1) * -1s);
     }
 
-    /* Repulsor: la ola de flechas. */
-    .scrub-js .rb-arrow {
-      animation: rb-wave 1s linear both paused;
-      animation-delay: calc(var(--p, 1) * -1s);
-    }
-
     /* GitHub: el calendario se dibuja de izquierda a derecha. */
     .scrub-js .github-calendar {
       -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal) - 12%), transparent var(--reveal));
@@ -72,9 +54,9 @@
       animation-delay: calc(var(--p, 1) * -1s);
     }
 
-    /* Contacto: "Escribime" se abre a lo ancho. */
-    .scrub-js .contact-title {
-      animation: title-open 1s linear both paused;
+    /* Contacto: "Escribime" se estira hacia abajo. Hereda el --p del título. */
+    .scrub-js .contact-title span {
+      animation: title-rise 1s linear both paused;
       animation-delay: calc(var(--p, 1) * -1s);
     }
 

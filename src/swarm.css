@@ -1,6 +1,6 @@
 /* Enjambre de cursores (useSwarmBuild). Las capas son fijas a la pantalla y no
-   reciben clics; solo el contador tiene un botón. Los colores de cajas y guías
-   vienen de la capa donde está cada elemento (--sw-accent, --sw-guide). */
+   reciben clics; el único botón es "Saltar". Los colores de cajas y guías vienen
+   del suelo donde está cada elemento (--sw-accent, --sw-guide). */
 .sw-layer {
   position: fixed;
   inset: 0;
@@ -47,8 +47,8 @@
 .sw-arrow {
   display: block;
   fill: var(--c);
-  stroke: #ffffff;
-  stroke-width: 1.2;
+  stroke: var(--o);
+  stroke-width: 1.3;
   stroke-linejoin: round;
 }
 
@@ -60,6 +60,11 @@
   stroke: var(--c);
   stroke-width: 1.6;
   stroke-linecap: round;
+}
+
+.sw-halo {
+  stroke: var(--o);
+  stroke-width: 4;
 }
 
 .sw-cursor[data-shape='cross'] .sw-arrow,
@@ -76,16 +81,26 @@
   scale: 0.85;
 }
 
-/* Marca del principio */
+/* Marca del principio: un piso de la pila, invertido */
 .sw-mark {
+  --mark-top: #4a463f;
+  --mark-left: #2f2c28;
+  --mark-right: #1e1c1a;
+  --mark-line: #e2d8c6;
   top: 50%;
   left: 50%;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
+  width: 76px;
+  margin: -28px 0 0 -38px;
   opacity: 0;
   transform: scale(0.92);
   transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+:root[data-theme='dark'] .sw-mark {
+  --mark-top: #e2d8c6;
+  --mark-left: #c9bea9;
+  --mark-right: #b3a78f;
+  --mark-line: #2c2922;
 }
 
 .sw-layer.is-intro .sw-mark {
@@ -93,16 +108,30 @@
   transform: none;
 }
 
-.sw-mark rect {
-  fill: var(--machine);
+.sw-mark-top {
+  fill: var(--mark-top);
+}
+.sw-mark-left {
+  fill: var(--mark-left);
+}
+.sw-mark-right {
+  fill: var(--mark-right);
+}
+.sw-mark-line {
+  fill: none;
+  stroke: var(--mark-line);
+  stroke-width: 7;
+  stroke-linejoin: round;
 }
 
-.sw-mark path {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* Un piso en viaje. Es una copia del enlace: acá se ubica con transform. */
+.sw-layer > .sw-piece {
+  z-index: 2;
+  top: 0;
+  left: 0;
+  translate: none;
+  transform-origin: 0 0;
+  transition: none;
 }
 
 /* Caja de selección */
@@ -120,7 +149,7 @@
   position: absolute;
   width: 7px;
   height: 7px;
-  background: var(--paper-raised);
+  background: var(--sw-on-accent);
   border: 1.5px solid var(--sw-accent);
 }
 
@@ -186,7 +215,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--paper-raised);
+  background: var(--sw-on-accent);
   border: 1.5px solid var(--sw-accent);
 }
 
@@ -210,7 +239,7 @@
   padding: 0 4px;
   border-radius: 2px;
   background: var(--sw-guide);
-  color: var(--sw-on-guide);
+  color: var(--sw-on-accent);
   font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1.5;
@@ -240,24 +269,23 @@
 /* Guías */
 .sw-guide {
   z-index: 1;
-  background: var(--sw-guide);
 }
 
 .sw-guide-v {
-  width: 1px;
   height: 100%;
+  border-left: 1px dashed var(--sw-guide);
 }
 
 .sw-guide-h {
   width: 100%;
-  height: 1px;
+  border-top: 1px dashed var(--sw-guide);
 }
 
 /* Reglas */
 .sw-ruler {
   z-index: 2;
-  background-color: #15171c;
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-color: var(--carbon-prof);
+  background-image: linear-gradient(90deg, var(--carbon-div) 1px, transparent 1px);
   background-size: 50px 100%;
   opacity: 0;
   transition: transform 0.35s var(--ease-out), opacity 0.2s ease;
@@ -273,7 +301,7 @@
 .sw-ruler-left {
   width: 14px;
   height: 100%;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-image: linear-gradient(180deg, var(--carbon-div) 1px, transparent 1px);
   background-size: 100% 50px;
   transform: translateX(-14px);
 }
@@ -283,18 +311,18 @@
   transform: none;
 }
 
-/* Saltar: chico y en la esquina. El fondo semitransparente deja el texto blanco
-   arriba de 4.5:1 sobre cualquier suelo, incluso sobre blanco puro. */
+/* Saltar: chico y en la esquina. El fondo semitransparente deja el texto arriba
+   de 4.5:1 sobre cualquier suelo, incluso sobre el blanco de una captura. */
 .sw-skip {
   position: fixed;
   right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   z-index: 46;
   padding: 0.3rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(226, 216, 198, 0.3);
   border-radius: 999px;
-  background: rgba(21, 23, 28, 0.62);
-  color: #ffffff;
+  background: rgba(29, 29, 28, 0.74);
+  color: var(--arena);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
@@ -311,13 +339,13 @@
 
 /* Adentro del botón, para que se vea sobre cualquier suelo. */
 .sw-skip:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--arena);
   outline-offset: -4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .sw-skip:hover {
-    background: rgba(21, 23, 28, 0.88);
+    background: rgba(29, 29, 28, 0.92);
   }
 }
 

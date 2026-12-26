@@ -1,93 +1,96 @@
 /* ------------------------------------------------------------------
    Tokens
-   Tres suelos: paper (web), steel (objetos) y machine (el azul de DOS
-   donde corre emu8086). El tema claro es el principal; el oscuro sigue
-   al sistema salvo que el visitante elija otro.
+   Dos tonos, arena y carbón, con sus neutros. Salen de la skill
+   diseno-arena-carbon de Lautaro y no se agregan colores sueltos: lo
+   importante se marca invirtiendo (carbón sobre arena, arena sobre
+   carbón). El único color de la página lo traen las capturas de los
+   sitios. El tema claro es el de siempre; el oscuro se elige con el botón.
 ------------------------------------------------------------------- */
 :root {
-  --paper: #f2f3f5;
-  --paper-raised: #fbfbfc;
-  --steel: #e2e5eb;
-  --steel-raised: #eef0f4;
-  --ink: #15171c;
-  --ink-2: #474c59;
-  --ink-3: #5a6070;
-  --rule: #cfd3db;
-  --rule-strong: #b3b8c3;
+  /* Paleta */
+  --arena: #e2d8c6;
+  --papel: #e9e1d2;
+  --hoja: #f2ece1;
+  --arena-osc: #d3c8b2;
+  --linea: #cbbfa9;
+  --clara: #a89f8e;
+  --suave: #5e574b;
+  --tinta: #2c2922;
+  --carbon: #272727;
+  --carbon-prof: #1d1d1c;
+  --carbon-borde: #3a3936;
+  --carbon-div: #6b6457;
+  --carbon-fila: #34332f;
 
-  --accent: #1c28b8;
-  --accent-hover: #111a8f;
-  --on-accent: #ffffff;
+  /* Suelos */
+  --ground-arena: var(--arena);
+  --ground-papel: var(--papel);
+  --ground-carbon: var(--carbon);
 
-  --machine: #1c28b8;
-  --machine-deep: #151f97;
-  --machine-ink: #ffffff;
-  --machine-ink-2: #c9cdf5;
-  --machine-rule: rgba(255, 255, 255, 0.24);
-  --machine-yellow: #ffe14d;
-  --machine-cyan: #7fe3ff;
+  /* Roles sobre un suelo claro */
+  --ink: var(--tinta);
+  --ink-2: var(--suave);
+  --rule: var(--linea);
+  --line: var(--tinta); /* trazo de 2px: marcos y botones */
+  --raised: var(--hoja);
+  --inv: var(--carbon); /* el bloque invertido */
+  --on-inv: var(--arena);
+  --guide: var(--suave);
 
-  --p2: #c7361a;
-  --power: #0b6b35;
-  --power-bg: #cfeed9;
-
-  --shadow-lift: 0 1px 2px rgba(21, 23, 28, 0.06), 0 12px 32px -12px rgba(21, 23, 28, 0.22);
-
-  --font-sans: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Chivo Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-title: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(1rem, 4vw, 3rem);
-  --max: 82rem;
+  --max: 84rem;
   --bar-h: 3.5rem;
 
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #0f1115;
-    --paper-raised: #171a20;
-    --steel: #181b22;
-    --steel-raised: #20242c;
-    --ink: #eceef2;
-    --ink-2: #a9aebb;
-    --ink-3: #868c9b;
-    --rule: #2b2f38;
-    --rule-strong: #3d424d;
-    --accent: #9aa2ff;
-    --accent-hover: #bfc4ff;
-    --on-accent: #0f1115;
-    --machine: #1a24a6;
-    --machine-deep: #141c84;
-    --p2: #ff8266;
-    --power: #6fdc98;
-    --power-bg: #16382a;
-    --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
-    color-scheme: dark;
-  }
+:root[data-theme='dark'] {
+  --ground-arena: var(--carbon);
+  --ground-papel: var(--carbon);
+  --ground-carbon: var(--carbon-prof);
+
+  --ink: var(--arena);
+  --ink-2: var(--clara);
+  --rule: var(--carbon-borde);
+  --line: var(--clara);
+  --raised: var(--carbon-fila);
+  --inv: var(--arena);
+  --on-inv: var(--tinta);
+  --guide: var(--clara);
+
+  color-scheme: dark;
 }
 
-:root[data-theme='dark'] {
-  --paper: #0f1115;
-  --paper-raised: #171a20;
-  --steel: #181b22;
-  --steel-raised: #20242c;
-  --ink: #eceef2;
-  --ink-2: #a9aebb;
-  --ink-3: #868c9b;
-  --rule: #2b2f38;
-  --rule-strong: #3d424d;
-  --accent: #9aa2ff;
-  --accent-hover: #bfc4ff;
-  --on-accent: #0f1115;
-  --machine: #1a24a6;
-  --machine-deep: #141c84;
-  --p2: #ff8266;
-  --power: #6fdc98;
-  --power-bg: #16382a;
-  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
-  color-scheme: dark;
+/* ------------------------------------------------------------------
+   Suelos: cada sección declara el suyo.
+------------------------------------------------------------------- */
+.ground-arena {
+  background: var(--ground-arena);
+  color: var(--ink);
+}
+
+.ground-papel {
+  background: var(--ground-papel);
+  color: var(--ink);
+}
+
+.ground-carbon {
+  --ink: var(--arena);
+  --ink-2: var(--clara);
+  --rule: var(--carbon-borde);
+  --line: var(--clara);
+  --raised: var(--carbon-fila);
+  --inv: var(--arena);
+  --on-inv: var(--tinta);
+  --guide: var(--clara);
+  --layer-bg: var(--ground-carbon);
+  background: var(--ground-carbon);
+  color: var(--ink);
 }
 
 /* ------------------------------------------------------------------
@@ -107,19 +110,19 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--bar-h);
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--rule-strong) var(--paper);
+  scrollbar-color: var(--clara) var(--ground-arena);
 }
 
 body {
-  background: var(--paper);
+  background: var(--ground-arena);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  caret-color: var(--accent);
+  caret-color: var(--ink);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -139,12 +142,15 @@ button {
   cursor: pointer;
 }
 
+/* Anton tiene un solo peso y las tildes de las mayúsculas suben bastante:
+   con menos interlínea que esta se tocan con el renglón de arriba. */
 h1,
 h2,
 h3 {
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.12;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -154,25 +160,19 @@ p {
 
 a {
   color: inherit;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
 }
 
-code,
-pre,
-kbd {
-  font-family: var(--font-mono);
-}
-
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--inv);
+  color: var(--on-inv);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar {
@@ -180,11 +180,11 @@ kbd {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--paper);
+  background: var(--ground-arena);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--rule-strong);
-  border: 2px solid var(--paper);
+  background: var(--clara);
+  border: 2px solid var(--ground-arena);
   border-radius: 6px;
 }
 
@@ -194,8 +194,9 @@ kbd {
   top: -4rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  border-radius: 10px;
+  background: var(--inv);
+  color: var(--on-inv);
   font-weight: 600;
   text-decoration: none;
 }
@@ -210,32 +211,6 @@ kbd {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-/* ------------------------------------------------------------------
-   Suelos: cada sección declara en qué capa está.
-------------------------------------------------------------------- */
-.ground-paper {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.ground-steel {
-  background: var(--steel);
-  color: var(--ink);
-}
-
-.ground-machine {
-  --accent: var(--machine-yellow);
-  --accent-hover: #fff0a3;
-  --on-accent: var(--machine);
-  --ink: var(--machine-ink);
-  --ink-2: var(--machine-ink-2);
-  --ink-3: var(--machine-ink-2);
-  --rule: var(--machine-rule);
-  --rule-strong: rgba(255, 255, 255, 0.45);
-  background: var(--machine);
-  color: var(--machine-ink);
 }
 
 /* ------------------------------------------------------------------
@@ -255,19 +230,18 @@ kbd {
 .section-head {
   display: grid;
   gap: 1rem;
-  max-width: 44rem;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .section-title {
-  font-size: clamp(2.25rem, 5.2vw, 4.25rem);
-  font-stretch: 112%;
+  margin-left: -0.02em; /* Anton trae aire a la izquierda */
+  font-size: clamp(3.25rem, 8.4vw, 7.5rem);
 }
 
 .section-sub {
   color: var(--ink-2);
-  font-size: 1.125rem;
-  max-width: 60ch;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  max-width: 46ch;
 }
 
 .btn {
@@ -275,11 +249,12 @@ kbd {
   align-items: center;
   gap: 0.5rem;
   min-height: 2.9rem;
-  padding: 0.7rem 1.35rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-weight: 650;
-  font-stretch: 108%;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
   line-height: 1;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
@@ -290,35 +265,32 @@ kbd {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.btn-primary:hover {
-  background: var(--accent-hover);
+  border-color: var(--inv);
+  background: var(--inv);
+  color: var(--on-inv);
 }
 
-.btn-quiet {
-  border-color: var(--rule-strong);
-  background: transparent;
-  color: var(--ink);
-}
-.btn-quiet:hover {
-  border-color: var(--ink);
-}
-
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--inv);
+    background: var(--inv);
+    color: var(--on-inv);
+  }
+  .btn-primary:hover {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
 }
 
 .link-out {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
-  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+  text-decoration-color: var(--clara);
+  transition: text-decoration-color 0.2s ease;
 }
 .link-out:hover {
   text-decoration-color: currentColor;
@@ -350,20 +322,29 @@ kbd {
   padding: 0;
   list-style: none;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .tags li:not(:last-child)::after {
   content: '/';
   margin-left: 0.6rem;
-  color: var(--rule-strong);
+  color: var(--clara);
+}
+
+/* Fotos con gente: en dos tonos, como impresas con la tinta del sitio. El
+   filtro está en Duotone.jsx. Los archivos quedan en color: sacando esta clase
+   se ven como son. */
+.photo {
+  filter: url(#duotono);
 }
 
 /* ------------------------------------------------------------------
-   Scroll: cada capa de color entra como una placa que se abre a todo el
-   ancho. La sección pinta el suelo de la capa anterior y .layer-fill el
-   suyo, recortado mientras entra. Sin soporte o con movimiento reducido,
-   la sección se ve con su color de siempre.
+   Scroll: cada sección de carbón entra como una placa que se abre a todo el
+   ancho. La sección pinta el suelo anterior (--layer-prev) y .layer-fill el
+   suyo, recortado mientras entra. Sin soporte o con movimiento reducido, la
+   sección se ve con su color de siempre.
 ------------------------------------------------------------------- */
 @property --reveal {
   syntax: '<percentage>';
@@ -383,8 +364,7 @@ kbd {
 
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .layer.ground-steel,
-    .layer.ground-machine {
+    .layer.ground-carbon {
       background: var(--layer-prev);
     }
 

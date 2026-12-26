@@ -1,14 +1,26 @@
 .github-calendar {
   --scrub: entry 20% cover 48%;
-  max-width: 100%;
-  padding-bottom: 0.5rem;
-  overflow-x: auto;
   color: var(--ink-2);
-  font-size: 0.875rem;
+}
+
+/* El dibujo tiene medidas fijas en píxeles; acá se estira al ancho disponible.
+   Los !important le ganan a los estilos en línea de la librería. */
+.github-calendar .react-activity-calendar {
+  width: 100% !important;
+}
+
+.github-calendar svg {
+  width: 100%;
+  height: auto;
+}
+
+.github-calendar footer {
+  font-size: 0.9375rem;
+  white-space: normal !important;
 }
 
 .github-calendar svg text {
-  fill: var(--ink-3);
+  fill: var(--ink-2);
 }
 
 /* El calendario se dibuja semana por semana mientras entra. */
@@ -37,18 +49,20 @@
   display: grid;
   gap: 1.25rem;
   margin-top: clamp(3rem, 6vw, 4.5rem);
-  max-width: 48rem;
 }
 
 .repo-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--rule);
+  border-top: 2px solid var(--line);
 }
 
 .repo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 8rem 9rem;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 8rem;
   gap: 1rem;
   align-items: baseline;
   padding-block: 0.85rem;
@@ -56,7 +70,7 @@
 }
 
 .repo-name {
-  font-weight: 650;
+  font-weight: 700;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -68,17 +82,17 @@
 .repo-lang,
 .repo-date {
   color: var(--ink-2);
+  font-family: var(--font-mono);
   font-size: 0.875rem;
 }
 
 .repo-date {
   text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 .repo--skeleton {
   height: 3.1rem;
-  background: linear-gradient(90deg, transparent, var(--steel) 45%, transparent 90%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, transparent, var(--rule) 45%, transparent 90%) 0 0 / 200% 100%;
   animation: repo-wait 1.4s linear infinite;
 }
 
@@ -90,6 +104,16 @@
 
 .github-error {
   color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .github-calendar {
+    max-width: 36rem;
+  }
+
+  .repo-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 560px) {

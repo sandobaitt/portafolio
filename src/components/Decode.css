@@ -11,7 +11,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  color: var(--ink-3);
+  color: var(--ink-2);
   white-space: nowrap;
   transform: scaleX(var(--fit, 1));
   transform-origin: left center;
