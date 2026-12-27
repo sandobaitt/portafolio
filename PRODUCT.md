@@ -18,7 +18,7 @@ Modo: portafolio. Acción principal: escribir por mail. Lo que Lautaro quiere qu
 | Proyecto | Qué es | Fuente |
 |---|---|---|
 | IKIGAI | Sitio del Instituto de Clínicas IKIGAI (Av. Paraguay 636). Directorio de 14 profesionales en 5 áreas, filtro, búsqueda, WhatsApp por especialista. HTML, CSS y JS; Schema.org. | README de `sandobaitt/IKIGAI` |
-| CCR | Sitio de Crecer con Cristo Redentor, comunidad juvenil de la Parroquia Asunción. Next.js, TypeScript, Tailwind, Sanity CMS, galería WebGL. | README de `sandobaitt/ccr-landing` |
+| CCR | Sitio de Crecer con Cristo Redentor, comunidad juvenil de la Parroquia Asunción. Next.js, TypeScript, Tailwind, Sanity CMS, evangelio del día desde Evangelizo, intro animada en CSS y galería WebGL (solo en computadora). Ya no usa Framer Motion, aunque su README lo nombre. | README y código de `sandobaitt/ccr-landing`, revisados el 26/12/2026 |
 | SquatGym | TP integrador de Diseño de Sistemas, en equipo. Prototipo navegable de gestión de alumnos y de personal para una cadena de gimnasios: 24 casos de uso, sin backend, con datos simulados. React, TypeScript, Vite, Tailwind. En línea en tp-diseno.vercel.app. | README y commits de `sandobaitt/TpDiseno` |
 | moodle-mcp | Servidor MCP que conecta el campus Moodle con un agente de IA (entregas, calendario, cuestionarios). OAuth, solo lectura, licencia MIT. La instancia publicada en Vercel es privada: se linkea el repo. | README de `sandobaitt/moodle-mcp` |
 | Redis + k6 | Exposición del Grupo 17 de Desarrollo de Software 2026. API de viajes en Fastify con PostgreSQL, medida con k6. Con la caché en Redis las consultas a la base bajaron de 155 a 1,7 por segundo con la misma carga. | README de `sandobaitt/expo-desarrollo` |

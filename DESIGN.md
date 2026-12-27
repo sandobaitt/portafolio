@@ -88,7 +88,7 @@ Selección con el bloque invertido, `caret-color`, barras de scroll en los tonos
 
 ## Recursos
 
-- `public/work/*-long.webp`: capturas de ccr-landing.vercel.app e ikigai-alpha-eight.vercel.app, tomadas con Chrome headless el 29/09/2026 después de recorrer cada página para que cargue todo. Se desplazan con el scroll: escritorio 1440×3600 y celular 390×2600.
+- `public/work/*-long.webp`: capturas de ccr-landing.vercel.app e ikigai-alpha-eight.vercel.app, tomadas con Chrome headless (IKIGAI el 29/09/2026; CCR el 26/12/2026, con `prefers-reduced-motion` para que no falten títulos) después de recorrer cada página para que cargue todo. Se desplazan con el scroll: escritorio 1440×3600 y celular 390×2600.
 - `public/fotos/*.webp`: tres fotos elegidas por Lautaro, en color y sin metadatos. La del CTF es de 1280×960; la del Rally, de 668×501 (recortada de una captura que pasó él el 26/12/2026); la del torneo, de 720×1280 (se recorta con `photo.focus`).
 - `public/profile.webp`: `profile.jpeg` reducida a 640 px de ancho.
 - `public/og.png`: la portada a 1200×630, sin barra ni botones, para vistas previas en WhatsApp y redes.

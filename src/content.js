@@ -161,9 +161,9 @@ export const sites = {
       name: 'Crecer con Cristo Redentor',
       place: 'Comunidad juvenil de la Parroquia Asunción, Resistencia',
       summary:
-        'Los voluntarios de la comunidad cargan las fechas de retiros y las novedades desde Sanity, un CMS, sin tocar código. Arriba corre una cinta con los horarios de misa, y la galería de imágenes gira en 3D con WebGL.',
+        'Los voluntarios de la comunidad cargan las fechas de retiros y las novedades desde Sanity, un CMS, sin tocar código. El evangelio del día se actualiza solo. Al entrar, la cruz redentorista se convierte en la palabra Cristo, y en computadora la galería de fotos gira en 3D con WebGL.',
       detail: null,
-      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Sanity', 'Framer Motion'],
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Sanity', 'WebGL'],
       url: 'https://ccr-landing.vercel.app',
       repo: 'https://github.com/sandobaitt/ccr-landing',
       desktop: '/work/ccr-desktop-long.webp',
