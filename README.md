@@ -1,6 +1,6 @@
 # Portafolio
 
-Mi sitio personal: [sando-portafolio.vercel.app](https://sando-portafolio.vercel.app).
+Mi sitio personal: [lautaro-sandoval-portafolio.vercel.app](https://lautaro-sandoval-portafolio.vercel.app).
 
 Muestra las herramientas que uso y en qué las usé, los sitios que hice para instituciones de Resistencia y los cursos, competencias y eventos del año. En la portada, mi stack es una pila de bloques: cada piso lleva a su área y el que se está leyendo sale de la pila.
 

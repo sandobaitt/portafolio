@@ -212,11 +212,11 @@ export const learning = {
       text: 'En 28 horas diseñamos Caminito. Celulares en desuso detectan baldosas levantadas, pozos y grietas, y con esos datos una app arma recorridos accesibles.',
       link: { text: 'Ver el prototipo', url: 'https://caminito.vercel.app' },
       photo: {
-        src: '/fotos/rally-innovacion.webp',
-        alt: 'El equipo Big Brain trabajando alrededor de una mesa durante el Rally de Innovación',
-        width: 1280,
-        height: 960,
-        focus: '50% 58%',
+        src: '/fotos/rally-premio.webp',
+        alt: 'Entrega de premios del Rally de Innovación en la UTN FRRe, con el grupo en fila y el cartel del premio',
+        width: 668,
+        height: 501,
+        focus: '50% 50%',
       },
     },
     {
