@@ -15,7 +15,7 @@ export const person = {
 
 export const hero = {
   lead:
-    'Hago sitios web para instituciones de Resistencia y estudio Ingeniería en Sistemas de Información en la UTN. También armo proyectos con bases de datos y agentes de IA, y compito en CTFs de ciberseguridad.',
+    'Estudiante de 4to año de Ingeniería en Sistemas de Información en la UTN FRRe. Me gusta desarrollar webs, paso tiempo armando proyectos personales, sigo un abanico grande de conocimientos, como es la ciberseguridad, pero siento que soy lo suficientemente curioso para aprender y asombrarme de todo un poco.',
   sites: 'Ver los sitios',
 };
 
@@ -35,7 +35,7 @@ export const sections = [
 // - uses: dónde se usó. Con url se muestra como enlace.
 export const stack = {
   title: 'Mi stack',
-  intro: 'De la web para abajo: las herramientas que uso en cada área y en qué las usé.',
+  intro: 'Las herramientas que uso en cada área y en qué las usé.',
   // El bloque punteado de arriba de todo, que lleva a "Siempre aprendo".
   next: { label: 'Lo próximo', name: 'Lo próximo: siempre aprendo' },
   areas: [
@@ -44,22 +44,22 @@ export const stack = {
       label: 'Web',
       note: 'React, Next.js',
       name: 'Web',
-      text: 'Es lo que más hago. Sitios para instituciones de la ciudad y prototipos para la facultad.',
+      text: 'Desarrollos web tratando de entender las empresas, marcas o ideas, para así darles más impacto y atraer la atención de los usuarios.',
       tools: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Sanity', 'Vite', 'Vercel'],
       uses: [
         {
           name: 'IKIGAI',
-          text: 'Directorio de 14 profesionales con filtro y búsqueda, sin framework.',
+          text: 'Directorio de 14 profesionales con filtro y búsqueda en un centro médico.',
           url: 'https://ikigai-alpha-eight.vercel.app',
         },
         {
           name: 'CCR',
-          text: 'Los voluntarios cargan retiros y novedades desde Sanity, sin tocar código.',
+          text: 'Landing page informativa para la Parroquia Asunción, con el retiro y comunidad juvenil del CRECER.',
           url: 'https://ccr-landing.vercel.app',
         },
         {
           name: 'SquatGym',
-          text: 'Prototipo de gestión para una cadena de gimnasios. Cubre 24 casos de uso y lo hicimos en equipo para Diseño de Sistemas.',
+          text: 'Prototipo de gestión para una cadena de gimnasios. Lo hicimos en equipo para la materia Diseño de Sistemas.',
           url: 'https://tp-diseno.vercel.app',
         },
       ],
@@ -69,7 +69,7 @@ export const stack = {
       label: 'IA',
       note: 'MCP, OAuth',
       name: 'IA y automatización',
-      text: 'Conecto agentes con sistemas que ya existen y les doy solo los permisos que necesitan.',
+      text: 'Conecto agentes con sistemas que ya existen. Por ahora solo un MCP, pero la idea será traer más proyectos, ya que es el futuro.',
       tools: ['MCP', 'OAuth', 'TypeScript', 'Node.js', 'Power Automate'],
       uses: [
         {
@@ -92,9 +92,9 @@ export const stack = {
       tools: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Cassandra', 'Neo4j', 'Fastify', 'Docker', 'k6'],
       uses: [
         {
-          name: 'Redis + k6',
-          text: 'Una API de viajes bajo carga, hecha en grupo. Con la caché en Redis, las consultas a PostgreSQL bajaron de 155 a 1,7 por segundo.',
-          url: 'https://github.com/sandobaitt/expo-desarrollo',
+          name: 'Módulo de clientes',
+          text: 'TPI de Desarrollo de Software, hecho en grupo. Es la parte de clientes de una plataforma de movilidad urbana: una API con PostgreSQL y Redis, y un panel web. Se conecta con el módulo de viajes de otro grupo.',
+          url: 'https://github.com/FRRe-DS/2026-17-TPI',
         },
         {
           name: 'Guía SGBD',
@@ -106,10 +106,10 @@ export const stack = {
     {
       id: 'seguridad',
       label: 'Seguridad',
-      note: 'Kali, Ghidra',
+      note: 'Kali, Burp Suite',
       name: 'Ciberseguridad',
       text: 'Resuelvo CTFs en equipo: web, criptografía, forense, ingeniería inversa y binarios.',
-      tools: ['Kali Linux', 'Ghidra', 'Wireshark', 'ExifTool', 'Netcat', 'Python'],
+      tools: ['Kali Linux', 'Burp Suite', 'Ghidra', 'Wireshark', 'ExifTool', 'Netcat', 'Python'],
       uses: [
         { name: 'AWS Learning Day', text: 'Tercer puesto nacional en el CTF, con el equipo Chaco.' },
         { name: 'picoCTF 2026', text: 'Resolvimos 67 de los 70 desafíos con el equipo Big Brain.' },
@@ -120,19 +120,9 @@ export const stack = {
       label: 'Lenguajes',
       note: 'Python, C++, Go',
       name: 'Lenguajes y sistemas',
-      text: 'Lo que uso en las prácticas de la facultad, los scripts y las competencias.',
+      text: 'Voy variando por proyectos, trabajos y demás, en varios lenguajes y entornos.',
       tools: ['Python', 'C', 'C++', 'Go', 'Haskell', 'Linux', 'Bash', 'Git'],
       uses: [
-        {
-          name: 'verificar.py',
-          text: 'Un script en Python que revisa que mis diagramas UML coincidan entre sí.',
-          url: 'https://github.com/sandobaitt/dsi-2026',
-        },
-        {
-          name: 'Ejercicios en Go',
-          text: 'Guía y parciales resueltos de complejidad: recursividad y divide y vencerás.',
-          url: 'https://github.com/sandobaitt/Ejercicios-Complejidad',
-        },
       ],
     },
   ],
@@ -177,7 +167,7 @@ export const sites = {
 // arriba de la lista; `photo.focus` es el punto de la foto que no se recorta.
 export const learning = {
   title: 'Siempre aprendo',
-  intro: 'Además de la cursada me anoto en cursos, competencias y eventos. Esto es lo que hice en 2026.',
+  intro: 'En constante aprendizaje fuera de la facu, como en cursos, competencias y eventos. Esto es lo que hice en 2026.',
   items: [
     {
       id: 'conaiisi',
@@ -262,7 +252,7 @@ export const learning = {
 
 export const about = {
   title: 'Sobre mí',
-  lead: 'Me gusta probar herramientas nuevas y entender qué pasa debajo de lo que uso.',
+  lead: 'Me gusta probar herramientas nuevas y entender qué pasa debajo de lo que uso. La curiosidad y las ganas de aprender me destacan.',
   paragraphs: [
     'Estudio en la UTN desde 2023. Fuera de la cursada hago sitios web, practico programación competitiva y sigo de cerca lo que sale en inteligencia artificial.',
   ],
@@ -281,7 +271,7 @@ export const about = {
     { term: 'Estudio', value: 'Ingeniería en Sistemas de Información, UTN Facultad Regional Resistencia' },
     {
       term: 'Idiomas',
-      value: 'Español nativo. Inglés técnico, entre B1 y B2: leo documentación y escribo commits e issues en inglés.',
+      value: 'Español nativo. Inglés técnico, entre B1 y B2.',
     },
   ],
 };
